@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f2f5;
+      color: #1a1a1a;
+    }
+    .card {
+      background: #fff;
+      padding: 1.75rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 320px;
+    }
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    label {
+      display: block;
+      font-size: 0.875rem;
+      margin-bottom: 0.35rem;
+      color: #555;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.85rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+    .row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    button {
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    #add {
+      background: #2563eb;
+      color: #fff;
+    }
+    #add:hover {
+      background: #1d4ed8;
+    }
+    #clear {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    #clear:hover {
+      background: #d1d5db;
+    }
+    .output {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      min-height: 2.75rem;
+      font-size: 1.1rem;
+      word-break: break-all;
+    }
+    .output.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Сложение чисел</h1>
+    <label for="n1">Число 1</label>
+    <input type="text" id="n1" inputmode="decimal" autocomplete="off" value="">
+    <label for="n2">Число 2</label>
+    <input type="text" id="n2" inputmode="decimal" autocomplete="off" value="">
+    <div class="row">
+      <button type="button" id="add">Сложить</button>
+      <button type="button" id="clear">Очистить</button>
+    </div>
+    <div class="output" id="out" aria-live="polite"></div>
+  </div>
+  <script>
+    (function () {
+      var n1 = document.getElementById("n1");
+      var n2 = document.getElementById("n2");
+      var out = document.getElementById("out");
+      var addBtn = document.getElementById("add");
+      var clearBtn = document.getElementById("clear");
+
+      function parseNum(s) {
+        if (typeof s !== "string") return NaN;
+        var t = s.trim();
+        if (t === "") return NaN;
+        var n = Number(t);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function showResult(text, isError) {
+        out.textContent = text;
+        out.classList.toggle("error", !!isError);
+      }
+
+      addBtn.addEventListener("click", function () {
+        var a = parseNum(n1.value);
+        var b = parseNum(n2.value);
+        if (Number.isNaN(a) || Number.isNaN(b)) {
+          showResult("Введите два числа", true);
+          return;
+        }
+        showResult(String(a + b), false);
+      });
+
+      clearBtn.addEventListener("click", function () {
+        n1.value = "";
+        n2.value = "";
+        out.textContent = "";
+        out.classList.remove("error");
+        n1.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
